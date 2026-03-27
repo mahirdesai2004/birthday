@@ -1265,17 +1265,29 @@ audio {
 .web-strand {
     position: fixed;
     z-index: 100005;
-    background: rgba(255, 255, 255, 0.3);
-    height: 2px;
+    background: rgba(255, 255, 255, 0.6);
+    height: 1px;
     transform-origin: left center;
     transition: opacity 0.4s ease, transform 0.4s ease;
     pointer-events: auto;
     cursor: crosshair;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.4);
 }
 
 .web-strand.cleared {
     opacity: 0;
     transform: scaleX(0);
+}
+
+.silk-knot {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #FFF;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #FFF;
+    pointer-events: none;
+    opacity: 0.8;
 }
 
 .flutter-photo {

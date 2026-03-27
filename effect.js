@@ -59,22 +59,33 @@ $('document').ready(function(){
 		}
 
 		function spawnWebStrands() {
-            var strandCount = 60;
+            var strandCount = 80;
             for (var i = 0; i < strandCount; i++) {
                 var strand = $('<div class="web-strand"></div>');
                 var startX = Math.random() * $(window).width();
                 var startY = Math.random() * $(window).height();
                 var angle = Math.random() * 360;
-                var length = Math.random() * 500 + 300;
+                var length = Math.random() * 600 + 400;
                 
                 strand.css({
                     left: startX + 'px',
                     top: startY + 'px',
                     width: length + 'px',
                     transform: 'rotate(' + angle + 'deg)',
-                    opacity: 0.1 + Math.random() * 0.3
+                    opacity: 0.1 + Math.random() * 0.4
                 });
                 
+                // Add tiny silk knots along the strand
+                var knotCount = Math.floor(Math.random() * 3) + 1;
+                for (var j = 0; j < knotCount; j++) {
+                    var knot = $('<div class="silk-knot"></div>');
+                    knot.css({
+                        left: Math.random() * length + 'px',
+                        top: '-2px'
+                    });
+                    strand.append(knot);
+                }
+
                 $('body').append(strand);
                 
                 strand.on('mouseover', function() {
