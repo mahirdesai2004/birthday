@@ -1,7 +1,114 @@
 $(window).load(function(){
 	$('.loading').fadeOut('fast');
-	$('.container').fadeIn('fast');
+	initScratchOff();
 });
+
+function initScratchOff() {
+    const canvas = document.getElementById('scratch-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    
+    // Set canvas size
+    function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        drawInitialWeb();
+    }
+    
+    function drawInitialWeb() {
+        // Fill background with a dark, web-like texture
+        ctx.fillStyle = '#05051a';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        // Draw some procedural spidey webs as the 'obstruction'
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
+        ctx.lineWidth = 1;
+        
+        for (let i = 0; i < 150; i++) {
+            ctx.beginPath();
+            let x = Math.random() * canvas.width;
+            let y = Math.random() * canvas.height;
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + (Math.random() - 0.5) * 400, y + (Math.random() - 0.5) * 400);
+            ctx.stroke();
+        }
+        
+        // Add text instructions
+        ctx.fillStyle = "#E23636";
+        ctx.font = "bold 30px Signika";
+        ctx.textAlign = "center";
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = "#FFF";
+        ctx.fillText("SCRATCH TO CLEAR THE WEBS!", canvas.width / 2, canvas.height / 2);
+        ctx.shadowBlur = 0;
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+
+    let isDrawing = false;
+
+    function erase(x, y) {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(x, y, 60, 0, Math.PI * 2);
+        ctx.fill();
+        checkCompletion();
+    }
+
+    let completionChecked = false;
+    function checkCompletion() {
+        if (completionChecked) return;
+        
+        // Optimization: sample pixels to check coverage
+        let imageData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let count = 0;
+        let sampleRate = 40;
+        for (let i = 3; i < imageData.length; i += sampleRate) { 
+            if (imageData[i] === 0) count++;
+        }
+        
+        let ratio = count / (imageData.length / sampleRate);
+        if (ratio > 0.35) { // 35% cleared
+            completionChecked = true;
+            finishScratch();
+        }
+    }
+
+    function finishScratch() {
+        $(canvas).fadeOut(1000, function() {
+            $(this).remove();
+            revealSite();
+        });
+    }
+
+    function revealSite() {
+        $('.container').fadeIn('slow').css('opacity', 1);
+        // Trigger initial Spidey effects
+        if (typeof spawnWebStrands === "function") spawnWebStrands();
+        if (typeof highlightNextButton === "function") highlightNextButton('#turn_on');
+        if (typeof spawnFlutterPhotos === "function") spawnFlutterPhotos();
+    }
+
+    canvas.addEventListener('mousedown', () => isDrawing = true);
+    canvas.addEventListener('mouseup', () => isDrawing = false);
+    canvas.addEventListener('mousemove', (e) => {
+        if (isDrawing) erase(e.clientX, e.clientY);
+    });
+
+    canvas.addEventListener('touchstart', (e) => {
+        isDrawing = true;
+        e.preventDefault();
+    });
+    canvas.addEventListener('touchend', () => isDrawing = false);
+    canvas.addEventListener('touchmove', (e) => {
+        if (isDrawing) {
+            let t = e.touches[0];
+            erase(t.clientX, t.clientY);
+        }
+        e.preventDefault();
+    });
+}
 $('document').ready(function(){
 		var vw;
 
@@ -101,9 +208,9 @@ $('document').ready(function(){
             $(id).addClass('btn-pulse').show();
         }
 
-		spawnWebStrands();
-        highlightNextButton('#turn_on');
-        spawnFlutterPhotos();
+		// spawnWebStrands();
+        // highlightNextButton('#turn_on');
+        // spawnFlutterPhotos();
 		$(window).resize(function(){
 			 vw = $(window).width()/2;
 			$('#b1,#b2,#b3,#b4,#b5,#b6,#b7').stop();
