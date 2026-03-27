@@ -4,6 +4,95 @@ $(window).load(function(){
 });
 $('document').ready(function(){
 		var vw;
+
+		function spawnWebs() {
+			var createWeb = function(posCSS) {
+				var webSVG = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0 L100 15 M0 0 L100 40 M0 0 L100 70 M0 0 L100 100 M0 0 L70 100 M0 0 L40 100 M0 0 L15 100" stroke="rgba(255,255,255,0.4)" stroke-width="0.5"/><path d="M15 2 Q20 15 2 15 M35 5 Q40 35 5 35 M55 8 Q65 55 8 55 M75 11 Q85 75 11 75 M100 15 Q110 100 15 100" stroke="rgba(255,255,255,0.4)" stroke-width="0.5" fill="none"/></svg>';
+				var web = $('<div class="spider-web"></div>').html(webSVG);
+				web.css({
+					width: '75vw',
+					height: '75vh',
+				});
+				web.css(posCSS);
+				$('body').append(web);
+				
+				web.on('mouseover', function() {
+					$(this).addClass('cleared');
+					var self = this;
+					setTimeout(function() { $(self).remove(); }, 500);
+				});
+			};
+			
+			createWeb({top: 0, left: 0});
+			createWeb({top: 0, right: 0, transform: 'scaleX(-1)'});
+			createWeb({bottom: 0, left: 0, transform: 'scaleY(-1)'});
+			createWeb({bottom: 0, right: 0, transform: 'scale(-1, -1)'});
+		}
+
+		function spawnFlutterPhotos() {
+			var photos = ['img/photo1.jpg', 'img/photo2.jpg', 'img/photo3.jpg', 'img/photo4.jpg'];
+			for (var i = 0; i < photos.length; i++) {
+				var img = $('<img class="flutter-photo">').attr('src', photos[i]);
+				var initialX = Math.random() * ($(window).width() - 150);
+				var initialY = Math.random() * ($(window).height() - 150);
+				img.css({
+					left: initialX + 'px',
+					top: initialY + 'px',
+					animation: 'flutter ' + (6 + Math.random() * 4) + 's ease-in-out infinite alternate',
+                    animationDelay: (Math.random() * 5) + 's'
+				});
+				$('body').append(img);
+                
+                // Add a simple drift logic to make them slowly move across the screen
+                (function(el) {
+                    function drift() {
+                        var randX = Math.random() * ($(window).width() - 150);
+                        var randY = Math.random() * ($(window).height() - 150);
+                        el.animate({
+                            left: randX + 'px',
+                            top: randY + 'px'
+                        }, 15000 + Math.random() * 10000, 'linear', drift);
+                    }
+                    drift();
+                })(img);
+			}
+		}
+
+		function spawnWebStrands() {
+            var strandCount = 60;
+            for (var i = 0; i < strandCount; i++) {
+                var strand = $('<div class="web-strand"></div>');
+                var startX = Math.random() * $(window).width();
+                var startY = Math.random() * $(window).height();
+                var angle = Math.random() * 360;
+                var length = Math.random() * 500 + 300;
+                
+                strand.css({
+                    left: startX + 'px',
+                    top: startY + 'px',
+                    width: length + 'px',
+                    transform: 'rotate(' + angle + 'deg)',
+                    opacity: 0.1 + Math.random() * 0.3
+                });
+                
+                $('body').append(strand);
+                
+                strand.on('mouseover', function() {
+                    $(this).addClass('cleared');
+                    var self = this;
+                    setTimeout(function() { $(self).remove(); }, 500);
+                });
+            }
+        }
+
+        function highlightNextButton(id) {
+            $('.btn-primary').removeClass('btn-pulse');
+            $(id).addClass('btn-pulse').show();
+        }
+
+		spawnWebStrands();
+        highlightNextButton('#turn_on');
+        spawnFlutterPhotos();
 		$(window).resize(function(){
 			 vw = $(window).width()/2;
 			$('#b1,#b2,#b3,#b4,#b5,#b6,#b7').stop();
@@ -25,7 +114,7 @@ $('document').ready(function(){
 		$('#bulb_orange').addClass('bulb-glow-orange');
 		$('body').addClass('peach');
 		$(this).fadeOut('slow').delay(5000).promise().done(function(){
-			$('#play').fadeIn('slow');
+			highlightNextButton('#play');
 		});
 	});
 	$('#play').click(function(){
@@ -40,14 +129,14 @@ $('document').ready(function(){
 		$('body').css('backgroud-color','#FFF');
 		$('body').addClass('peach-after');
 		$(this).fadeOut('slow').delay(6000).promise().done(function(){
-			$('#bannar_coming').fadeIn('slow');
+			highlightNextButton('#bannar_coming');
 		});
 	});
 
 	$('#bannar_coming').click(function(){
 		$('.bannar').addClass('bannar-come');
 		$(this).fadeOut('slow').delay(6000).promise().done(function(){
-			$('#balloons_flying').fadeIn('slow');
+			highlightNextButton('#balloons_flying');
 		});
 	});
 
@@ -106,11 +195,6 @@ $('document').ready(function(){
 		$('.balloon-border').animate({top:-500},8000);
 		$('#b1,#b4,#b5,#b7').addClass('balloons-rotate-behaviour-one');
 		$('#b2,#b3,#b6').addClass('balloons-rotate-behaviour-two');
-		// $('#b3').addClass('balloons-rotate-behaviour-two');
-		// $('#b4').addClass('balloons-rotate-behaviour-one');
-		// $('#b5').addClass('balloons-rotate-behaviour-one');
-		// $('#b6').addClass('balloons-rotate-behaviour-two');
-		// $('#b7').addClass('balloons-rotate-behaviour-one');
 		loopOne();
 		loopTwo();
 		loopThree();
@@ -120,21 +204,21 @@ $('document').ready(function(){
 		loopSeven();
 		
 		$(this).fadeOut('slow').delay(5000).promise().done(function(){
-			$('#cake_fadein').fadeIn('slow');
+			highlightNextButton('#cake_fadein');
 		});
 	});	
 
 	$('#cake_fadein').click(function(){
 		$('.cake').fadeIn('slow');
 		$(this).fadeOut('slow').delay(3000).promise().done(function(){
-			$('#light_candle').fadeIn('slow');
+			highlightNextButton('#light_candle');
 		});
 	});
 
 	$('#light_candle').click(function(){
 		$('.fuego').fadeIn('slow');
 		$(this).fadeOut('slow').promise().done(function(){
-			$('#wish_message').fadeIn('slow');
+			highlightNextButton('#wish_message');
 		});
 	});
 
@@ -160,7 +244,7 @@ $('document').ready(function(){
 		$('.balloons').css('opacity','0.9');
 		$('.balloons h2').fadeIn(3000);
 		$(this).fadeOut('slow').delay(3000).promise().done(function(){
-			$('#story').fadeIn('slow');
+			highlightNextButton('#story');
 		});
 	});
 	
@@ -170,24 +254,21 @@ $('document').ready(function(){
 			$('.message').fadeIn('slow');
 		});
 		
-		var i;
+		var msgs = $('.msg-item');
+		var total = msgs.length;
 
-		function msgLoop (i) {
-			$("p:nth-child("+i+")").fadeOut('slow').delay(800).promise().done(function(){
-			i=i+1;
-			$("p:nth-child("+i+")").fadeIn('slow').delay(1000);
-			if(i==50){
-				$("p:nth-child(49)").fadeOut('slow').promise().done(function () {
-					$('.cake').fadeIn('fast');
-				});
-				
-			}
-			else{
-				msgLoop(i);
-			}			
-
-		});
-			// body...
+		function msgLoop(i) {
+			msgs.eq(i).fadeIn('slow').delay(1500).promise().done(function(){
+				if (i === total - 1) {
+					msgs.eq(i).delay(2000).fadeOut('slow').promise().done(function () {
+						$('.cake').fadeIn('fast');
+					});
+				} else {
+					msgs.eq(i).fadeOut('slow').delay(800).promise().done(function(){
+						msgLoop(i+1);
+					});
+				}
+			});
 		}
 		
 		msgLoop(0);

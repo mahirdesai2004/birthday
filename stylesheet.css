@@ -12,104 +12,42 @@ body {
 	display: none;
 }
 .peach {
-	background-color: #FFDAB9;
-	
+	background-color: #1a0505;
 }
 .peach-after {
-	-webkit-animation:peach_alive linear 8s infinite;
-	-moz-animation:peach_alive linear 8s infinite;
-	-o-animation:peach_alive linear 8s infinite;
-	-ms-animation:peach_alive linear 8s infinite;
-	animation:peach_alive linear 8s infinite;
+    background: radial-gradient(circle at center, #1a0505 0%, #000000 100%);
+    background-image: repeating-linear-gradient(45deg, rgba(226, 54, 54, 0.05) 0, rgba(226, 54, 54, 0.05) 1px, transparent 1px, transparent 20px), repeating-linear-gradient(-45deg, rgba(80, 76, 225, 0.05) 0, rgba(80, 76, 225, 0.05) 1px, transparent 1px, transparent 20px);
+	-webkit-animation:spidey_alive linear 10s infinite;
+	-moz-animation:spidey_alive linear 10s infinite;
+	-o-animation:spidey_alive linear 10s infinite;
+	-ms-animation:spidey_alive linear 10s infinite;
+	animation:spidey_alive linear 10s infinite;
 }
 
-@-webkit-keyframes peach_alive {
-	0%{
-		background-color: #FFDAB9;
-	}
-	25%{
-		background-color: #FFE4B5;
-	}
-	50%{
-		background-color: #FFDAB9;
-	}
-	75%{
-		background-color: #FFEFD5;
-	}
-	100%{
-		background-color: #FFDAB9;
-	}
+@-webkit-keyframes spidey_alive {
+	0%{ background-color: #1a0505; }
+	50%{ background-color: #05051a; }
+	100%{ background-color: #1a0505; }
 }
-@-moz-keyframes peach_alive {
-	0%{
-		background-color: #FFDAB9;
-	}
-	25%{
-		background-color: #FFE4B5;
-	}
-	50%{
-		background-color: #FFDAB9;
-	}
-	75%{
-		background-color: #FFEFD5;
-	}
-	100%{
-		background-color: #FFDAB9;
-	}
+@-moz-keyframes spidey_alive {
+	0%{ background-color: #1a0505; }
+	50%{ background-color: #05051a; }
+	100%{ background-color: #1a0505; }
 }
-
-@-o-keyframes peach_alive {
-	0%{
-		background-color: #FFDAB9;
-	}
-	25%{
-		background-color: #FFE4B5;
-	}
-	50%{
-		background-color: #FFDAB9;
-	}
-	75%{
-		background-color: #FFEFD5;
-	}
-	100%{
-		background-color: #FFDAB9;
-	}
+@-o-keyframes spidey_alive {
+	0%{ background-color: #1a0505; }
+	50%{ background-color: #05051a; }
+	100%{ background-color: #1a0505; }
 }
-
-@-ms-keyframes peach_alive {
-	0%{
-		background-color: #FFDAB9;
-	}
-	25%{
-		background-color: #FFE4B5;
-	}
-	50%{
-		background-color: #FFDAB9;
-	}
-	75%{
-		background-color: #FFEFD5;
-	}
-	100%{
-		background-color: #FFDAB9;
-	}
+@-ms-keyframes spidey_alive {
+	0%{ background-color: #1a0505; }
+	50%{ background-color: #05051a; }
+	100%{ background-color: #1a0505; }
 }
-
-@keyframes peach_alive {
-	0%{
-		background-color: #FFDAB9;
-	}
-	25%{
-		background-color: #FFE4B5;
-	}
-	50%{
-		background-color: #FFDAB9;
-	}
-	75%{
-		background-color: #FFEFD5;
-	}
-	100%{
-		background-color: #FFDAB9;
-	}
+@keyframes spidey_alive {
+	0%{ background-color: #1a0505; }
+	50%{ background-color: #05051a; }
+	100%{ background-color: #1a0505; }
 }
 
 
@@ -1056,7 +994,7 @@ audio {
 	100% {
 		-ms-transform:translate(0px,0px);
 	}
-}o
+}
 @keyframes bannar_come {
 	0%{
 		transform:translate(0px,-1000px);
@@ -1271,40 +1209,102 @@ audio {
 	margin-top: 200px;
 	display: none;
 }
-.message p {
+.message .msg-item {
 	font-family: 'Signika', sans-serif;
 	font-size: 30px;
 	text-transform: uppercase;
-	color: #C4515C;
-	text-shadow: 2px 2px 2px #FFF;
+	color: #FFF;
+	text-shadow: 2px 2px 5px #E23636, -2px -2px 5px #504CE1;
 	display: none;
 	font-weight: bold;
+    text-align: center;
+}
+.photo-wrapper {
+    text-align: center;
+    margin: 20px 0;
+}
+.spidey-photo {
+    max-width: 80%;
+    max-height: 350px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #E23636, 0 0 40px #504CE1;
+    border: 3px solid #FFF;
+    display: inline-block;
 }
 
 .btn-primary {
-        border-color: #466baf;
-        padding: 10px;
-        text-transform: uppercase;
-        font-family: 'Signika', sans-serif;
-        font-weight: 700;
-        color: #fff;
-        background-color: #466baf;
+    border-color: #E23636;
+    padding: 20px 40px;
+    text-transform: uppercase;
+    font-family: 'Signika', sans-serif;
+    font-weight: 900;
+    font-size: 24px;
+    color: #fff;
+    background-color: #504CE1;
+    border-radius: 50px;
+    box-shadow: 0 0 20px rgba(80, 76, 225, 0.6);
+    transition: all 0.3s ease;
 }
-    .btn-primary:hover,
-    .btn-primary:focus,
-    .btn-primary:active,
-    .btn-primary.active,
-    .open .dropdown-toggle.btn-primary {
-        border-color: #fff;
-        color: #fff;
-        background-color: #466baf;
-    }
 
+.btn-primary:hover, .btn-primary:focus {
+    transform: scale(1.1);
+    background-color: #E23636;
+    box-shadow: 0 0 30px rgba(226, 54, 54, 0.8);
+}
 
+.btn-pulse {
+    animation: btnPulse 2s infinite;
+}
 
-    /*controlling tablet width*/
-    /*@media only screen and (max-width: 720px){
-    	.container {
-    		-webkit-transform: scale(0.9);
-    	}
-    }*/
+@keyframes btnPulse {
+    0% { transform: scale(1); box-shadow: 0 0 20px rgba(80, 76, 225, 0.6); }
+    50% { transform: scale(1.1); box-shadow: 0 0 40px rgba(226, 54, 54, 0.9); }
+    100% { transform: scale(1); box-shadow: 0 0 20px rgba(80, 76, 225, 0.6); }
+}
+
+.web-strand {
+    position: fixed;
+    z-index: 100005;
+    background: rgba(255, 255, 255, 0.3);
+    height: 2px;
+    transform-origin: left center;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    pointer-events: auto;
+    cursor: crosshair;
+}
+
+.web-strand.cleared {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+.flutter-photo {
+    position: fixed;
+    z-index: 100000;
+    opacity: 0.2;
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(226, 54, 54, 0.4);
+    pointer-events: auto;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease, box-shadow 0.4s ease, filter 0.4s ease;
+    filter: blur(3px) grayscale(70%);
+}
+
+.flutter-photo:hover {
+    opacity: 1;
+    z-index: 100001;
+    transform: scale(1.3) rotate(0deg) !important;
+    filter: blur(0) grayscale(0);
+    box-shadow: 0 0 40px #E23636, 0 0 60px #504CE1;
+}
+
+@keyframes flutter {
+    0% { transform: translate(0,0) rotate(0deg); }
+    25% { transform: translate(15px, -15px) rotate(5deg); }
+    50% { transform: translate(-10px, -25px) rotate(-5deg); }
+    75% { transform: translate(-20px, -10px) rotate(3deg); }
+    100% { transform: translate(0,0) rotate(0deg); }
+}
